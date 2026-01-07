@@ -1,0 +1,72 @@
+     <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Web Shooter War</title>
+<style>
+body {
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+}
+canvas {
+  background: linear-gradient(#5f7c8a, #2c3e50);
+  display: block;
+  margin: auto;
+}
+.controls {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+.btn {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 18px;
+  padding: 15px;
+  border-radius: 50%;
+  user-select: none;
+}
+</style>
+</head>
+<body>
+
+<canvas id="game" width="900" height="500"></canvas>
+
+<div class="controls">
+  <div>
+    <div class="btn" ontouchstart="keys.left=true" ontouchend="keys.left=false">◀</div>
+    <div class="btn" ontouchstart="keys.right=true" ontouchend="keys.right=false">▶</div>
+  </div>
+  <div>
+    <div class="btn" ontouchstart="jump()">⬆</div>
+    <div class="btn" ontouchstart="shoot()">🔥</div>
+    <div class="btn" ontouchstart="crouch()">🧎</div>
+    <div class="btn" ontouchstart="prone()">🪖</div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let keys = {};
+let bullets = [];
+let enemies = [];
+
+const player = {
+  x: 100,
+  y: 360,
+  w: 40,
+  h: 60,
+  vy: 0,
+  speed: 4,
+  ground: true
+};
+
+const gravity = 0.8;
+
+// CONT
